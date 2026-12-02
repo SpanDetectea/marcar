@@ -24,7 +24,7 @@ service-calculator/
 
 - **Добавить автомобиль или комплектацию:** `data/catalog.js`, объект `DATA` и функции `getModelOptions()` / `getTrimOptions()` в `js/app.js`.
 - **Добавить оборудование:** `data/catalog.js`, соответствующий массив комплектации. У позиции используются поля `name`, `article`, `install`, `price`, `total`, `category`.
-- **Изменить универсальные работы:** массив `DATA.universal` в `data/catalog.js`.
+- **Изменить названия и фиксированные цены универсальных работ:** массив `DATA.universal` в `data/catalog.js`.
 - **Изменить тонировку:** функция `renderTint()` в `js/app.js` (сейчас в каталоге одна позиция).
 - **Изменить услуги и пакеты защитной плёнки:** `serviceData`, `packageItems`, `packageNames`, `packagePrices` в `data/catalog.js`.
 - **Изменить внешний вид:** `css/style.css`.

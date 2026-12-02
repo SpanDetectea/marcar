@@ -94,27 +94,24 @@ function renderEquipment(){
 }
 function renderTint(){
  const list=document.getElementById('tintList');
- list.innerHTML='<div class="service-row"><input type="checkbox" class="tint-check" id="tint-rear" data-name="Задняя полусфера" data-price="10000"><label for="tint-rear">Задняя полусфера</label><input class="price-edit" type="number" min="0" step="500" value="10000" data-original="10000" data-for="tint-rear" aria-label="Цена тонировки"></div>';
- list.querySelector('.price-edit').addEventListener('input',e=>{document.getElementById('tint-rear').dataset.price=String(Math.max(0,Number(e.target.value)||0));updateAll();});
+ list.innerHTML='<div class="service-row"><input type="checkbox" class="tint-check" id="tint-rear" data-name="Задняя полусфера" data-price="10000"><label for="tint-rear">Задняя полусфера</label><span class="catalog-price">'+fmt(10000)+'</span></div>';
  list.querySelector('.tint-check').addEventListener('change',updateAll);
  document.getElementById('tintTag').textContent='0 позиций';
 }
 function renderUniversal(){
  const list=document.getElementById('universalList');
- list.innerHTML=DATA.universal.map((x,i)=>'<div class="service-row"><input type="checkbox" class="universal-check" id="uni-'+i+'" data-name="'+esc(x.name)+'" data-price="'+x.price+'"><label for="uni-'+i+'">'+esc(x.name)+'</label><input class="price-edit" type="number" min="0" step="500" value="'+x.price+'" data-original="'+x.price+'" data-for="uni-'+i+'" aria-label="Цена: '+esc(x.name)+'"></div>').join('');
- list.querySelectorAll('.price-edit').forEach(inp=>inp.addEventListener('input',()=>{const c=document.getElementById(inp.dataset.for);c.dataset.price=String(Math.max(0,Number(inp.value)||0));updateAll();}));
+ list.innerHTML=DATA.universal.map((x,i)=>'<div class="service-row"><input type="checkbox" class="universal-check" id="uni-'+i+'" data-name="'+esc(x.name)+'" data-price="'+x.price+'"><label for="uni-'+i+'">'+esc(x.name)+'</label><span class="catalog-price">'+fmt(x.price)+'</span></div>').join('');
  list.querySelectorAll('.universal-check').forEach(x=>x.addEventListener('change',updateAll));
 }
 function renderFilm(){
  const cards=document.getElementById('packages');
  cards.innerHTML=Object.keys(packageNames).map(id=>'<article class="package-card" data-package="'+id+'"><h3><span>Пакет '+id+' · '+packageNames[id]+'</span><span>'+fmt(packagePrices[id])+'</span></h3><ul>'+packageItems[id].map(key=>'<li>'+esc(serviceData.find(s=>s.key===key).name)+'</li>').join('')+'</ul><button class="btn select-package" data-package="'+id+'">Выбрать пакет</button></article>').join('');
  const extras=document.getElementById('filmExtras');
- extras.innerHTML=serviceData.map(s=>'<div class="service-row"><input type="checkbox" class="extra-check" id="film-extra-'+s.key+'" data-key="'+s.key+'" data-name="'+esc(s.name)+'" data-price="'+s.price+'"><label for="film-extra-'+s.key+'">'+esc(s.name)+'</label><input class="price-edit" type="number" min="0" step="500" value="'+s.price+'" data-original="'+s.price+'" data-for="film-extra-'+s.key+'" aria-label="Цена: '+esc(s.name)+'"></div>').join('');
+ extras.innerHTML=serviceData.map(s=>'<div class="service-row"><input type="checkbox" class="extra-check" id="film-extra-'+s.key+'" data-key="'+s.key+'" data-name="'+esc(s.name)+'" data-price="'+s.price+'"><label for="film-extra-'+s.key+'">'+esc(s.name)+'</label><span class="catalog-price">'+fmt(s.price)+'</span></div>').join('');
  const auto=document.getElementById('autoServices');
  auto.innerHTML=serviceData.map(s=>'<div class="service-row"><input type="checkbox" class="auto-check" id="auto-'+s.key+'" data-key="'+s.key+'" data-name="'+esc(s.name)+'" data-price="'+s.price+'"><label for="auto-'+s.key+'">'+esc(s.name)+'</label><span class="catalog-price">'+fmt(s.price)+'</span></div>').join('');
  cards.querySelectorAll('.select-package').forEach(btn=>btn.addEventListener('click',()=>{selectedPackage=selectedPackage===Number(btn.dataset.package)?null:Number(btn.dataset.package);if(selectedPackage){document.querySelectorAll('.extra-check').forEach(c=>{if(packageItems[selectedPackage].includes(c.dataset.key))c.checked=false;});}updateAll();}));
  extras.querySelectorAll('.extra-check').forEach(c=>c.addEventListener('change',updateAll));
- extras.querySelectorAll('.price-edit').forEach(inp=>inp.addEventListener('input',()=>{const c=document.getElementById(inp.dataset.for);c.dataset.price=String(Math.max(0,Number(inp.value)||0));updateAll();}));
  auto.querySelectorAll('.auto-check').forEach(c=>c.addEventListener('change',updateAll));
 }
 function getFilmCalculation(){
