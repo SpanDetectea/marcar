@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор услуг и дополнительного оборудования</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>Калькулятор услуг и дополнительного оборудования</h1><p>Подбор оборудования по автомобилю, расчёт услуг и формирование предложения клиенту.</p></header>
+<main>
+<div class="intro"><strong>Как пользоваться:</strong> сначала выберите автомобиль и комплектацию. Затем раскройте нужные разделы, отметьте позиции — итог обновится автоматически. Ненужные разделы можно свернуть.</div>
+<div class="layout">
+<div class="left-column">
+<section class="card" id="vehicleCard">
+ <div class="card-head"><h2>1. Автомобиль</h2><span class="tag">Выбор обязателен</span></div>
+ <div class="vehicle-grid">
+  <div class="step"><label for="brand">Шаг 1 · Марка</label><select id="brand"><option value="">Выберите марку</option><option value="EVOLUTE">EVOLUTE</option><option value="GAC">GAC</option></select></div>
+  <div class="step"><label for="model">Шаг 2 · Модель</label><select id="model" disabled><option value="">Сначала выберите марку</option></select></div>
+  <div class="step"><label for="trim">Шаг 3 · Комплектация</label><select id="trim" disabled><option value="">Сначала выберите модель</option></select></div>
+ </div>
+ <div class="vehicle-status" id="vehicleStatus">Выберите марку, модель и комплектацию, чтобы открыть подходящий каталог оборудования.</div>
+</section>
+
+<details class="section" id="equipmentSection" open>
+ <summary><span>2. Дополнительное оборудование <span class="section-sub">Каталог зависит от выбранной модели и комплектации</span></span><span class="tag" id="equipmentTag">0 позиций</span></summary>
+ <div class="section-content" id="equipmentCatalog"><div class="empty-state">Сначала выберите автомобиль и комплектацию.</div></div>
+ <div class="summary-body"><div class="summary-line"><span>Стоимость оборудования</span><strong id="equipmentTotal">0 ₽</strong></div><div class="summary-line"><span>В том числе товар</span><strong id="equipmentProductTotal">0 ₽</strong></div><div class="summary-line"><span>В том числе установка</span><strong id="equipmentInstallTotal">0 ₽</strong></div></div>
+</details>
+
+<details class="section" id="tintSection">
+ <summary><span>3. Тонировка <span class="section-sub">Отдельно от дополнительного оборудования</span></span><span class="tag" id="tintTag">0 позиций</span></summary>
+ <div class="section-content"><div class="service-list" id="tintList"></div><div class="notice">В исходном калькуляторе была указана только позиция «Задняя полусфера» — 10 000 ₽. Другие варианты тонировки пока не добавлены, чтобы не придумывать цены.</div></div>
+</details>
+
+<details class="section" id="universalSection">
+ <summary><span>4. Универсальные работы <span class="section-sub">Доступны для любого автомобиля</span></span><span class="tag" id="universalTag">0 позиций</span></summary>
+ <div class="section-content"><div class="service-list" id="universalList"></div></div>
+</details>
+
+<details class="section" id="filmSection">
+ <summary><span>5. Защитная плёнка и пакеты <span class="section-sub">Выберите готовый пакет или отдельные услуги</span></span><span class="tag" id="filmTag">Не выбрано</span></summary>
+ <div class="section-content">
+  <div class="modebar"><button class="modebtn active" data-mode="manual">Готовые пакеты</button><button class="modebtn" data-mode="auto">Подбор по услугам</button></div>
+  <div class="modepanel active" id="manual">
+   <div class="packages" id="packages"></div>
+   <h3 class="group-title">Отдельные услуги по плёнке</h3>
+   <div class="service-list" id="filmExtras"></div>
+  </div>
+  <div class="modepanel" id="auto">
+   <div class="empty-state" style="margin-bottom:10px">Отметьте все услуги, которые нужны клиенту. Если их состав полностью совпадает с готовым пакетом, калькулятор автоматически подставит самый полный подходящий пакет.</div>
+   <div class="service-list" id="autoServices"></div><div class="notice" id="autoResult">Отметьте услуги — здесь появится найденный пакет и состав расчёта.</div>
+  </div>
+ </div>
+</details>
+</div>
+
+<aside class="card summary-card">
+ <div class="card-head"><h2>Итог расчёта</h2><span class="tag">Автоматически</span></div>
+ <div class="summary-body" id="summaryBreakdown">
+  <div class="summary-line"><span>Дополнительное оборудование</span><strong id="sumEquipment">0 ₽</strong></div>
+  <div class="summary-line"><span>Тонировка</span><strong id="sumTint">0 ₽</strong></div>
+  <div class="summary-line"><span>Универсальные работы</span><strong id="sumUniversal">0 ₽</strong></div>
+  <div class="summary-line"><span>Защитная плёнка</span><strong id="sumFilm">0 ₽</strong></div>
+  <div class="grand"><span>Итого</span><strong id="grandTotal">0 ₽</strong></div>
+ </div>
+ <div class="summary-actions"><button class="btn" id="clearAll">Сбросить всё</button><button class="btn primary" id="saveOffer">Сохранить предложение</button></div>
+ <div class="hint">В предложение попадут только отмеченные позиции и выбранная комплектация автомобиля.</div>
+</aside>
+</div>
+</main>
+<script src="data/catalog.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
